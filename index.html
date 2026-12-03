@@ -3860,7 +3860,7 @@ if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
   });
 
   function forceTop() {
-    if (!userInteracted) { window.scrollTo(0, 0); }
+    if (!userInteracted && !/[?&]go=/.test(location.search)) { window.scrollTo(0, 0); }
   }
 
   forceTop();
@@ -6752,7 +6752,7 @@ document.addEventListener('keydown', function(e) {
     });
 
     function settleScrollPosition() {
-      if (settleUserInteracted) return;
+      if (settleUserInteracted || /[?&]go=/.test(location.search)) return;
       window.scrollTo(0, 0);
     }
 
@@ -7097,6 +7097,18 @@ document.addEventListener('keydown', function(e) {
       if (img.getAttribute('src') && img.getAttribute('src').indexOf('data:') === 0) img.loading = 'eager';
     });
     Object.keys(FOLDS).forEach(function (id) { setup(id, FOLDS[id]); });
+    // LINE 圖文選單用：網址帶 ?go=區塊代碼 時，開啟後直接捲到該區塊
+    var go = (location.search.match(/[?&]go=([\w-]+)/) || [])[1];
+    var goEl = go && document.getElementById(go);
+    if (goEl) {
+      var touched = false;
+      ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (evt) {
+        window.addEventListener(evt, function () { touched = true; }, { passive: true, once: true });
+      });
+      var jump = function () { if (!touched) { openFor(goEl); scrollToTarget(goEl); } };
+      window.addEventListener('load', jump);
+      [100, 1500, 3500, 6000].forEach(function (t) { setTimeout(jump, t); });
+    }
     // 點了下拉選單裡的項目後先收起選單（滑鼠還停在上面也一樣），滑鼠離開後恢復正常
     document.querySelectorAll('.nav-links li.has-sub').forEach(function (li) {
       li.addEventListener('click', function (e) {
