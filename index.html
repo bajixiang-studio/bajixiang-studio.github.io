@@ -3842,9 +3842,13 @@ body .st-text{font-size:15.5px !important;line-height:1.95;color:var(--text-c);w
 #seasons[hidden]{display:none !important}
 .sz-card{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);border:1px solid rgba(201,168,76,.35);background:rgba(255,255,255,.03);overflow:hidden}
 .sz-hero{position:relative;padding:34px 30px;display:flex;flex-direction:column;gap:12px;justify-content:center;background:linear-gradient(160deg,rgba(201,168,76,.16),rgba(11,31,58,0) 70%);border-right:1px solid rgba(201,168,76,.25);min-height:280px}
-.sz-figure{margin:0 0 22px}
-.sz-figure-btn{position:relative;display:block;width:100%;padding:0;border:1px solid rgba(201,168,76,.4);background:rgba(255,255,255,.02);cursor:zoom-in;overflow:hidden}
-.sz-figure-btn img{display:block;width:100%;height:auto;max-height:min(80vh,760px);object-fit:contain;margin:0 auto;transition:transform .35s ease}
+@media (min-width:861px){.sz-card:has(.sz-hero-img){grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr)}}
+.sz-hero-img{justify-content:flex-start;padding:22px 22px 24px;background:rgba(255,255,255,.02)}
+.sz-mini{margin-left:10px;color:var(--cream,#FAF6EE);letter-spacing:1px}
+.sz-sr{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sz-hero-img .sz-quote{margin-top:4px}
+.sz-figure-btn{position:relative;display:block;width:100%;padding:0;border:1px solid rgba(201,168,76,.4);background:rgba(11,31,58,.4);cursor:zoom-in;overflow:hidden}
+.sz-figure-btn img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;margin:0 auto;transition:transform .35s ease}
 .sz-figure-btn:hover img{transform:scale(1.01)}
 .sz-zoom-hint{position:absolute;right:10px;bottom:10px;padding:5px 12px;border-radius:999px;background:rgba(11,31,58,.75);color:var(--gold-p,#F5E6B8);font-size:12.5px;letter-spacing:1px;pointer-events:none}
 .sz-figure-btn:focus-visible{outline:2px solid var(--gold-l,#E8CB7A);outline-offset:3px}
@@ -7858,18 +7862,27 @@ document.addEventListener('keydown', function(e) {
 
   function render(wrap, r, start, end, isNow, rows, order, nowKey, onPick) {
     var url = r.recommend_url || LINE_URL;
+    var stateHtml = isNow === 'now' ? bi('目前節氣', 'Current solar term') : isNow === 'next' ? bi('即將到來', 'Coming up') : bi('節氣', 'Solar term');
+    var dateTxt = md(start) + ' – ' + md(new Date(end.getTime() - 864e5));
     wrap.innerHTML =
-      // 節氣圖卡：整張完整顯示（不裁切、不當背景），點一下全螢幕放大
-      (r.image_url ? '<figure class="sz-figure"><button type="button" class="sz-figure-btn" aria-label="放大檢視' + esc(r.name) + '節氣圖卡">' +
-        '<img src="' + esc(r.image_url) + '" alt="' + esc(r.name) + '節氣療癒圖卡" loading="lazy"><span class="sz-zoom-hint">' + bi('點圖放大', 'Tap to enlarge') + '</span></button></figure>' : '') +
       '<article class="sz-card" aria-live="polite">' +
-        '<div class="sz-hero">' +
-          '<div class="sz-now">' + (isNow === 'now' ? bi('目前節氣', 'Current solar term') : isNow === 'next' ? bi('即將到來', 'Coming up') : bi('節氣', 'Solar term')) + '</div>' +
-          '<h3 class="sz-name">' + esc(r.name) + '</h3>' +
-          (r.name_en ? '<div class="sz-name-en">' + esc(r.name_en) + '</div>' : '') +
-          '<div class="sz-date">' + md(start) + ' – ' + md(new Date(end.getTime() - 864e5)) + '</div>' +
-          (r.quote ? '<p class="sz-quote">' + bi(r.quote, r.quote_en) + '</p>' : '') +
-        '</div>' +
+        (r.image_url
+          // 有節氣圖：左欄放整張圖（全彩、不裁切），點圖全螢幕放大；名稱與日期縮成一行小字
+          ? '<div class="sz-hero sz-hero-img">' +
+              '<div class="sz-now">' + stateHtml + '<span class="sz-mini">' + esc(r.name) + '・' + dateTxt + '</span></div>' +
+              '<button type="button" class="sz-figure-btn" aria-label="放大檢視' + esc(r.name) + '節氣圖">' +
+                '<img src="' + esc(r.image_url) + '" alt="' + esc(r.name) + ' ' + dateTxt + ' 節氣圖" loading="lazy"><span class="sz-zoom-hint">' + bi('點圖放大', 'Tap to enlarge') + '</span></button>' +
+              '<h3 class="sz-sr">' + esc(r.name) + '</h3>' +
+              (r.quote ? '<p class="sz-quote">' + bi(r.quote, r.quote_en) + '</p>' : '') +
+            '</div>'
+          // 沒有圖：大字的節氣名稱＋金色漸層
+          : '<div class="sz-hero">' +
+              '<div class="sz-now">' + stateHtml + '</div>' +
+              '<h3 class="sz-name">' + esc(r.name) + '</h3>' +
+              (r.name_en ? '<div class="sz-name-en">' + esc(r.name_en) + '</div>' : '') +
+              '<div class="sz-date">' + dateTxt + '</div>' +
+              (r.quote ? '<p class="sz-quote">' + bi(r.quote, r.quote_en) + '</p>' : '') +
+            '</div>') +
         '<div class="sz-body">' +
           ['wellness', 'aroma', 'acupoints', 'frequency'].map(function (k) { return itemHtml(r, k); }).join('') +
           '<div class="sz-foot">' +
