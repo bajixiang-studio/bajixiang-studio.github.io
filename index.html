@@ -6668,6 +6668,38 @@ document.addEventListener('keydown', function(e) {
     }
   }
 
+  // ---- 師資卡片排版：不管幾位老師，最後一排都會置中 ----
+  // 做法：沿用目前螢幕原本的欄數（電腦 3 欄、平板 2～3 欄、手機 1 欄），
+  // 把每一欄切成兩個細格、每張卡片佔兩格；最後一排不滿時，用空出的細格把卡片推到中間。
+  // 卡片寬度和原本完全一樣。後台「師資管理」新增、刪除或上移下移老師後，這裡會自動重排。
+  function layoutTeachers() {
+    var grid = document.getElementById("teachers-grid");
+    if (!grid) return;
+    var cards = Array.prototype.slice.call(grid.children);
+    if (!cards.length) return;
+    grid.style.gridTemplateColumns = "";
+    cards.forEach(function (c) { c.style.gridColumn = ""; c.style.maxWidth = ""; c.style.margin = ""; });
+    var cols = getComputedStyle(grid).gridTemplateColumns.split(" ").filter(Boolean).length || 1;
+    if (cols < 2) return; // 手機單欄：本來就是置中
+    grid.style.gridTemplateColumns = "repeat(" + (cols * 2) + ", minmax(0, 1fr))";
+    var rest = cards.length % cols;
+    cards.forEach(function (c, i) {
+      c.style.maxWidth = "none";
+      c.style.margin = "0";
+      var inLast = rest && i >= cards.length - rest;
+      if (inLast && i === cards.length - rest) {
+        c.style.gridColumn = (cols - rest + 1) + " / span 2";
+      } else {
+        c.style.gridColumn = "span 2";
+      }
+    });
+  }
+  var teachersResizeTimer;
+  window.addEventListener("resize", function () {
+    clearTimeout(teachersResizeTimer);
+    teachersResizeTimer = setTimeout(layoutTeachers, 150);
+  });
+
   // ---- 8) 師資介紹：從 `teachers` 表動態讀取並渲染師資卡片 ----
   async function loadTeachers() {
     var grid = document.getElementById("teachers-grid");
@@ -6728,6 +6760,7 @@ document.addEventListener('keydown', function(e) {
 
         grid.appendChild(card);
       });
+      layoutTeachers();
     } catch (err) {
       console.error("讀取師資資料失敗（若尚未建立 teachers 資料表，將維持預設內容）：", err);
     }
