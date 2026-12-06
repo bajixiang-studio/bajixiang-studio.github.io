@@ -3842,10 +3842,12 @@ body .st-text{font-size:15.5px !important;line-height:1.95;color:var(--text-c);w
 #seasons[hidden]{display:none !important}
 .sz-card{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);border:1px solid rgba(201,168,76,.35);background:rgba(255,255,255,.03);overflow:hidden}
 .sz-hero{position:relative;padding:34px 30px;display:flex;flex-direction:column;gap:12px;justify-content:center;background:linear-gradient(160deg,rgba(201,168,76,.16),rgba(11,31,58,0) 70%);border-right:1px solid rgba(201,168,76,.25);min-height:280px}
-.sz-hero.has-img{background:none}
-.sz-hero.has-img::before{content:"";position:absolute;inset:0;background:var(--sz-img) center/cover no-repeat;opacity:.38}
-.sz-hero.has-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,31,58,.25),rgba(11,31,58,.85))}
-.sz-hero > *{position:relative;z-index:1}
+.sz-figure{margin:0 0 22px}
+.sz-figure-btn{position:relative;display:block;width:100%;padding:0;border:1px solid rgba(201,168,76,.4);background:rgba(255,255,255,.02);cursor:zoom-in;overflow:hidden}
+.sz-figure-btn img{display:block;width:100%;height:auto;max-height:min(80vh,760px);object-fit:contain;margin:0 auto;transition:transform .35s ease}
+.sz-figure-btn:hover img{transform:scale(1.01)}
+.sz-zoom-hint{position:absolute;right:10px;bottom:10px;padding:5px 12px;border-radius:999px;background:rgba(11,31,58,.75);color:var(--gold-p,#F5E6B8);font-size:12.5px;letter-spacing:1px;pointer-events:none}
+.sz-figure-btn:focus-visible{outline:2px solid var(--gold-l,#E8CB7A);outline-offset:3px}
 .sz-now{font-size:13px;letter-spacing:3px;color:var(--gold)}
 .sz-name{font:600 clamp(40px,5vw,58px)/1.1 'Noto Serif TC',serif;color:var(--gold-p,#F5E6B8);letter-spacing:6px}
 .sz-name-en{font:italic 17px/1.3 'Cormorant Garamond',serif;color:var(--gold-l,#E8CB7A);letter-spacing:1px}
@@ -7827,6 +7829,26 @@ document.addEventListener('keydown', function(e) {
   function lines(t) { return String(t || '').split(/\r?\n/).map(function (s) { return s.replace(/^[-•・\s]+/, '').trim(); }).filter(Boolean); }
   function md(d) { return (d.getMonth() + 1) + '/' + d.getDate(); }
 
+  // 全螢幕放大檢視（沿用海報放大的樣式 .ev-zoom）
+  function zoom(img) {
+    var last = document.activeElement;
+    var box = document.createElement('div');
+    box.className = 'ev-zoom';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', img.alt);
+    box.innerHTML = '<img alt=""><button type="button" class="ev-zoom-x" aria-label="關閉">✕</button>';
+    box.querySelector('img').src = img.currentSrc || img.src;
+    box.querySelector('img').alt = img.alt;
+    function close() { box.remove(); document.removeEventListener('keydown', onKey); document.body.style.overflow = ''; if (last && last.focus) last.focus(); }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    box.addEventListener('click', function (e) { if (e.target.tagName !== 'IMG') close(); });
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(box);
+    document.body.style.overflow = 'hidden';
+    box.querySelector('.ev-zoom-x').focus();
+  }
+
   function itemHtml(r, k) {
     var zh = lines(r[k]), en = lines(r[k + '_en']);
     if (!zh.length) return '';
@@ -7837,8 +7859,11 @@ document.addEventListener('keydown', function(e) {
   function render(wrap, r, start, end, isNow, rows, order, nowKey, onPick) {
     var url = r.recommend_url || LINE_URL;
     wrap.innerHTML =
+      // 節氣圖卡：整張完整顯示（不裁切、不當背景），點一下全螢幕放大
+      (r.image_url ? '<figure class="sz-figure"><button type="button" class="sz-figure-btn" aria-label="放大檢視' + esc(r.name) + '節氣圖卡">' +
+        '<img src="' + esc(r.image_url) + '" alt="' + esc(r.name) + '節氣療癒圖卡" loading="lazy"><span class="sz-zoom-hint">' + bi('點圖放大', 'Tap to enlarge') + '</span></button></figure>' : '') +
       '<article class="sz-card" aria-live="polite">' +
-        '<div class="sz-hero' + (r.image_url ? ' has-img' : '') + '"' + (r.image_url ? ' style="--sz-img:url(\'' + esc(r.image_url) + '\')"' : '') + '>' +
+        '<div class="sz-hero">' +
           '<div class="sz-now">' + (isNow === 'now' ? bi('目前節氣', 'Current solar term') : isNow === 'next' ? bi('即將到來', 'Coming up') : bi('節氣', 'Solar term')) + '</div>' +
           '<h3 class="sz-name">' + esc(r.name) + '</h3>' +
           (r.name_en ? '<div class="sz-name-en">' + esc(r.name_en) + '</div>' : '') +
@@ -7863,6 +7888,8 @@ document.addEventListener('keydown', function(e) {
             esc(row ? row.name : o.name) + '<small>' + md(o.date) + '</small></button>';
         }).join('') +
       '</div>';
+    var fig = wrap.querySelector('.sz-figure-btn');
+    if (fig) fig.addEventListener('click', function () { zoom(fig.querySelector('img')); });
     wrap.querySelectorAll('.sz-chip:not([disabled])').forEach(function (b) {
       b.addEventListener('click', function () { onPick(b.dataset.k); });
     });
