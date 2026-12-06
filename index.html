@@ -7839,7 +7839,7 @@ document.addEventListener('keydown', function(e) {
     wrap.innerHTML =
       '<article class="sz-card" aria-live="polite">' +
         '<div class="sz-hero' + (r.image_url ? ' has-img' : '') + '"' + (r.image_url ? ' style="--sz-img:url(\'' + esc(r.image_url) + '\')"' : '') + '>' +
-          '<div class="sz-now">' + (isNow ? bi('目前節氣', 'Current solar term') : bi('節氣', 'Solar term')) + '</div>' +
+          '<div class="sz-now">' + (isNow === 'now' ? bi('目前節氣', 'Current solar term') : isNow === 'next' ? bi('即將到來', 'Coming up') : bi('節氣', 'Solar term')) + '</div>' +
           '<h3 class="sz-name">' + esc(r.name) + '</h3>' +
           (r.name_en ? '<div class="sz-name-en">' + esc(r.name_en) + '</div>' : '') +
           '<div class="sz-date">' + md(start) + ' – ' + md(new Date(end.getTime() - 864e5)) + '</div>' +
@@ -7891,14 +7891,20 @@ document.addEventListener('keydown', function(e) {
     var y = today.getFullYear();
     var order = TERMS.map(function (t, i) { return { key: t[0], name: NAMES[i], date: termDate(y, i, rows) }; });
     function show(key) {
-      // 找出這個節氣最近一次的開始日（今天以前；選到之後的節氣就用今年的日期）
-      var n = -1;
-      for (var j = idx; j >= 0; j--) if (tl[j].key === key) { n = j; break; }
-      if (n < 0) for (var k = idx; k < tl.length; k++) if (tl[k].key === key) { n = k; break; }
-      render(wrap, rows[key], tl[n].date, tl[n + 1].date, key === nowKey, rows, order, nowKey, show);
+      // 用離今天最近的那一次（例如 12/6 看大雪 → 用明天 12/7 開始的今年大雪，而不是去年的）
+      var n = -1, best = Infinity;
+      for (var j = 0; j < tl.length - 1; j++) {
+        if (tl[j].key !== key) continue;
+        var dist = tl[j].date > today ? tl[j].date - today : Math.max(0, today - tl[j + 1].date);
+        if (dist < best) { best = dist; n = j; }
+      }
+      var state = key === nowKey ? 'now' : tl[n].date > today ? 'next' : 'past';
+      render(wrap, rows[key], tl[n].date, tl[n + 1].date, state, rows, order, nowKey, show);
     }
     // 目前節氣還沒公開時，往前找最近一個已公開的節氣
-    var pick = null;
+    // 目前節氣還沒公開時：先看接下來 15 天內的下一個節氣，再往前找最近一個已公開的
+    var pick = rows[nowKey] ? nowKey : null;
+    if (!pick && tl[idx + 1] && rows[tl[idx + 1].key]) pick = tl[idx + 1].key;
     for (var j = idx; j >= 0 && !pick; j--) if (rows[tl[j].key]) pick = tl[j].key;
     if (!pick) pick = data.sort(function (a, b) { return a.sort_order - b.sort_order; })[0].term_key;
     show(pick);
