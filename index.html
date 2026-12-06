@@ -3837,6 +3837,48 @@ body .st-text{font-size:15.5px !important;line-height:1.95;color:var(--text-c);w
 .st-more{align-self:flex-start;background:none;border:0;padding:0;color:var(--gold-l);font-size:14px;letter-spacing:1px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .st-more[hidden]{display:none}
 .st-meta{font-size:13.5px;color:var(--gold);letter-spacing:1px;margin-top:4px}
+/* ---- 節氣療癒（#seasons） ---- */
+#seasons{background:var(--sec-b,#0F2846)}
+#seasons[hidden]{display:none !important}
+.sz-card{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);border:1px solid rgba(201,168,76,.35);background:rgba(255,255,255,.03);overflow:hidden}
+.sz-hero{position:relative;padding:34px 30px;display:flex;flex-direction:column;gap:12px;justify-content:center;background:linear-gradient(160deg,rgba(201,168,76,.16),rgba(11,31,58,0) 70%);border-right:1px solid rgba(201,168,76,.25);min-height:280px}
+.sz-hero.has-img{background:none}
+.sz-hero.has-img::before{content:"";position:absolute;inset:0;background:var(--sz-img) center/cover no-repeat;opacity:.38}
+.sz-hero.has-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,31,58,.25),rgba(11,31,58,.85))}
+.sz-hero > *{position:relative;z-index:1}
+.sz-now{font-size:13px;letter-spacing:3px;color:var(--gold)}
+.sz-name{font:600 clamp(40px,5vw,58px)/1.1 'Noto Serif TC',serif;color:var(--gold-p,#F5E6B8);letter-spacing:6px}
+.sz-name-en{font:italic 17px/1.3 'Cormorant Garamond',serif;color:var(--gold-l,#E8CB7A);letter-spacing:1px}
+.sz-date{font-size:14px;color:var(--text-c,rgba(250,246,238,.8));letter-spacing:1px}
+.sz-quote{margin-top:6px;font:400 17px/1.9 'Noto Serif TC',serif;color:var(--cream,#FAF6EE);border-left:2px solid var(--gold,#C9A84C);padding-left:14px}
+.sz-body{padding:26px 28px;display:grid;grid-template-columns:1fr 1fr;gap:18px 26px;align-content:start}
+.sz-item h3{display:flex;align-items:center;gap:8px;font:600 17px/1.4 'Noto Serif TC',serif;color:var(--gold-p,#F5E6B8);letter-spacing:1.5px;margin:0 0 8px}
+.sz-item h3 .ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#F3DE9C,#B98F33);font-size:15px}
+.sz-item ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.sz-item li{font-size:15px;line-height:1.8;color:var(--text-c,rgba(250,246,238,.85));padding-left:14px;position:relative}
+.sz-item li::before{content:"";position:absolute;left:0;top:.8em;width:5px;height:5px;border-radius:50%;background:var(--gold,#C9A84C)}
+.sz-item.sz-empty{display:none}
+.sz-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding-top:14px;border-top:1px solid rgba(201,168,76,.2)}
+.sz-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:999px;background:linear-gradient(135deg,#F3DE9C,#D9B65C 45%,#B98F33);color:#0B1F3A !important;font-weight:700;letter-spacing:1.5px;text-decoration:none;font-size:15px;transition:transform .2s,box-shadow .2s}
+.sz-btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(201,168,76,.45)}
+.sz-reviewer{font-size:13.5px;color:var(--gold-l,#E8CB7A);letter-spacing:1px}
+.sz-note{grid-column:1/-1;font-size:12.5px;line-height:1.8;color:rgba(250,246,238,.55)}
+.sz-chips{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 10px;scrollbar-width:thin;scrollbar-color:rgba(201,168,76,.5) transparent;scroll-snap-type:x proximity}
+.sz-chips::-webkit-scrollbar{height:6px}
+.sz-chips::-webkit-scrollbar-track{background:transparent}
+.sz-chips::-webkit-scrollbar-thumb{background:rgba(201,168,76,.45);border-radius:3px}
+.sz-chip{flex:0 0 auto;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:62px;padding:8px 10px;border:1px solid rgba(201,168,76,.3);background:transparent;color:var(--cream,#FAF6EE);font:600 15px/1.2 'Noto Serif TC',serif;letter-spacing:1px;cursor:pointer;transition:background .2s,border-color .2s}
+.sz-chip small{font:400 11.5px/1.2 sans-serif;color:var(--text-c,rgba(250,246,238,.6));letter-spacing:0}
+.sz-chip:hover:not([disabled]){border-color:var(--gold,#C9A84C)}
+.sz-chip.on{background:linear-gradient(145deg,#F3DE9C,#B98F33);color:#0B1F3A;border-color:transparent}
+.sz-chip.on small{color:#0B1F3A}
+.sz-chip.now:not(.on){border-color:var(--gold,#C9A84C);box-shadow:inset 0 -2px 0 var(--gold,#C9A84C)}
+.sz-chip[disabled]{opacity:.35;cursor:default}
+@media (max-width:860px){
+  .sz-card{grid-template-columns:1fr}
+  .sz-hero{border-right:0;border-bottom:1px solid rgba(201,168,76,.25);min-height:0;padding:26px 20px}
+  .sz-body{grid-template-columns:1fr;padding:22px 20px}
+}
 </style>
 <script>
 /* 把 YouTube／Facebook 網址轉成可以嵌入網頁的播放器 */
@@ -3935,6 +3977,7 @@ if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
         <li><a href="#latest-events"><span class="i18n-zh">最新消息</span><span class="i18n-en">Latest News</span></a></li>
         <li><a href="#highlights"><span class="i18n-zh">療癒日常</span><span class="i18n-en">Healing Moments</span></a></li>
         <li><a href="#stories"><span class="i18n-zh">療癒分享</span><span class="i18n-en">Healing Stories</span></a></li>
+        <li hidden><a href="#seasons"><span class="i18n-zh">節氣療癒</span><span class="i18n-en">Seasonal Healing</span></a></li>
         <li><a href="#health-biz"><span class="i18n-zh">聲息智養 × AI 輕創業</span><span class="i18n-en">Sound Wellness × AI Business</span></a></li>
         <li><a href="https://bajixiang-studio.github.io/draw-one/" target="_blank" rel="noopener"><span class="i18n-zh">線上抽牌</span><span class="i18n-en">Card Draw</span></a></li>
       </ul>
@@ -3963,6 +4006,7 @@ if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
   <a href="#about" class="menu-link"><span class="i18n-zh">關於我們</span><span class="i18n-en">About</span></a>
   <a href="#teachers" class="menu-link"><span class="i18n-zh">師資介紹</span><span class="i18n-en">Teachers</span></a>
   <a href="#stories" class="menu-link"><span class="i18n-zh">療癒分享</span><span class="i18n-en">Healing Stories</span></a>
+  <a href="#seasons" class="menu-link" hidden><span class="i18n-zh">節氣療癒</span><span class="i18n-en">Seasonal Healing</span></a>
   <a href="#health-biz" class="menu-link"><span class="i18n-zh">輕創業</span><span class="i18n-en">Business</span></a>
   <a href="shop.html" class="menu-link" data-needs-products hidden><span class="i18n-zh">商城</span><span class="i18n-en">Shop</span></a>
   <a href="#faq" class="menu-link"><span class="i18n-zh">常見問題</span><span class="i18n-en">FAQ</span></a>
@@ -4291,6 +4335,19 @@ if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
       <div class="extra-gallery-grid" id="latest-events-gallery"></div>
     </div>
     <p id="latest-events-empty" class="hb-briefing-empty"><span class="i18n-zh">最新消息整理中，敬請期待。</span><span class="i18n-en">News coming soon.</span></p>
+  </div>
+</section>
+
+<!-- SEASONS：24 節氣療癒（內容來自後台「節氣療癒」，依今天日期自動顯示目前節氣；沒有公開內容時整區不顯示） -->
+<section id="seasons" hidden>
+  <div class="si">
+    <div class="sh">
+      <div class="sbadge">Seasonal Wellness</div>
+      <h2 class="stitle"><span class="i18n-zh">節氣療癒</span><span class="i18n-en">Seasonal Healing</span></h2>
+      <p class="ssub"><span class="i18n-zh">跟著 24 節氣，用聲音、香氣與穴道，照顧每個季節的自己。</span><span class="i18n-en">Follow the 24 solar terms — care for yourself each season with sound, scent and gentle acupressure.</span></p>
+      <div class="gline"></div>
+    </div>
+    <div id="sz-wrap"></div>
   </div>
 </section>
 
@@ -7721,6 +7778,136 @@ document.addEventListener('keydown', function(e) {
   window.bjxCourseKit = { card: card, openDetail: openDetail, el: el, bi: bi, clean: clean, lines: lines };
 
   document.addEventListener('DOMContentLoaded', function () { load().catch(function (e) { console.error('課程載入失敗：', e); }); });
+})();
+</script>
+<script id="bjx-seasons-js">
+/* 節氣療癒：依今天日期自動找出目前節氣，顯示後台「節氣療癒」已公開的內容 */
+(function () {
+  var SUPABASE_URL = "https://vmwwmowgijcskcrajmzg.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_2LJUwfRcENwZrRoTDiebdA_G8BYzjIP";
+  var LINE_URL = "https://lin.ee/Q8XKTw6";
+  // 21 世紀節氣日期公式：日 = [Y×0.2422 + C] − [L/4]（Y 為年份後兩位；1～4 號節氣用 Y−1 算閏年數）
+  var TERMS = [
+    ['xiaohan', 1, 5.4055], ['dahan', 1, 20.12], ['lichun', 2, 3.87], ['yushui', 2, 18.73],
+    ['jingzhe', 3, 5.63], ['chunfen', 3, 20.646], ['qingming', 4, 4.81], ['guyu', 4, 20.1],
+    ['lixia', 5, 5.52], ['xiaoman', 5, 21.04], ['mangzhong', 6, 5.678], ['xiazhi', 6, 21.37],
+    ['xiaoshu', 7, 7.108], ['dashu', 7, 22.83], ['liqiu', 8, 7.5], ['chushu', 8, 23.13],
+    ['bailu', 9, 7.646], ['qiufen', 9, 23.042], ['hanlu', 10, 8.318], ['shuangjiang', 10, 23.438],
+    ['lidong', 11, 7.438], ['xiaoxue', 11, 22.36], ['daxue', 12, 7.18], ['dongzhi', 12, 21.94]
+  ];
+  // 公式在少數年份差一天，這些是已知的修正
+  var FIX = { '2002liqiu': 1, '2008xiaoman': 1, '2016xiaoshu': 1, '2019xiaohan': -1, '2021dongzhi': -1, '2026yushui': -1, '2082dahan': 1, '2084chunfen': 1, '2089shuangjiang': 1, '2089lidong': 1 };
+  var NAMES = ['小寒', '大寒', '立春', '雨水', '驚蟄', '春分', '清明', '穀雨', '立夏', '小滿', '芒種', '夏至', '小暑', '大暑', '立秋', '處暑', '白露', '秋分', '寒露', '霜降', '立冬', '小雪', '大雪', '冬至'];
+  var ICONS = { wellness: '🍵', aroma: '🌿', acupoints: '✋', frequency: '🔔' };
+  var LABELS = { wellness: ['養生重點', 'Daily Care'], aroma: ['香氛建議', 'Aromatherapy'], acupoints: ['穴道按摩', 'Acupressure'], frequency: ['頌缽頻率', 'Singing Bowl Frequency'] };
+
+  function termDate(year, i, rows) {
+    var t = TERMS[i], key = t[0];
+    var row = rows[key];
+    if (row && row.date_override && +row.date_override.slice(0, 4) === year) {
+      var p = row.date_override.split('-');
+      return new Date(+p[0], +p[1] - 1, +p[2]);
+    }
+    var Y = year % 100;
+    var L = i < 4 ? Math.floor((Y - 1) / 4) : Math.floor(Y / 4);
+    var day = Math.floor(Y * 0.2422 + t[2]) - L + (FIX[year + key] || 0);
+    return new Date(year, t[1] - 1, day);
+  }
+  // 依日期排列：去年、今年、明年的 24 節氣
+  function timeline(today, rows) {
+    var list = [];
+    [-1, 0, 1].forEach(function (d) {
+      var y = today.getFullYear() + d;
+      TERMS.forEach(function (t, i) { list.push({ key: t[0], i: i, date: termDate(y, i, rows) }); });
+    });
+    return list;
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function bi(zh, en) { return '<span class="i18n-zh">' + esc(zh) + '</span><span class="i18n-en">' + esc((en && String(en).trim()) ? en : zh) + '</span>'; }
+  function lines(t) { return String(t || '').split(/\r?\n/).map(function (s) { return s.replace(/^[-•・\s]+/, '').trim(); }).filter(Boolean); }
+  function md(d) { return (d.getMonth() + 1) + '/' + d.getDate(); }
+
+  function itemHtml(r, k) {
+    var zh = lines(r[k]), en = lines(r[k + '_en']);
+    if (!zh.length) return '';
+    return '<div class="sz-item"><h3><span class="ic" aria-hidden="true">' + ICONS[k] + '</span>' + bi(LABELS[k][0], LABELS[k][1]) + '</h3><ul>' +
+      zh.map(function (s, n) { return '<li>' + bi(s, en[n]) + '</li>'; }).join('') + '</ul></div>';
+  }
+
+  function render(wrap, r, start, end, isNow, rows, order, nowKey, onPick) {
+    var url = r.recommend_url || LINE_URL;
+    wrap.innerHTML =
+      '<article class="sz-card" aria-live="polite">' +
+        '<div class="sz-hero' + (r.image_url ? ' has-img' : '') + '"' + (r.image_url ? ' style="--sz-img:url(\'' + esc(r.image_url) + '\')"' : '') + '>' +
+          '<div class="sz-now">' + (isNow ? bi('目前節氣', 'Current solar term') : bi('節氣', 'Solar term')) + '</div>' +
+          '<h3 class="sz-name">' + esc(r.name) + '</h3>' +
+          (r.name_en ? '<div class="sz-name-en">' + esc(r.name_en) + '</div>' : '') +
+          '<div class="sz-date">' + md(start) + ' – ' + md(new Date(end.getTime() - 864e5)) + '</div>' +
+          (r.quote ? '<p class="sz-quote">' + bi(r.quote, r.quote_en) + '</p>' : '') +
+        '</div>' +
+        '<div class="sz-body">' +
+          ['wellness', 'aroma', 'acupoints', 'frequency'].map(function (k) { return itemHtml(r, k); }).join('') +
+          '<div class="sz-foot">' +
+            '<a class="sz-btn" href="' + esc(url) + '" target="_blank" rel="noopener">' + bi(r.recommend_text || 'LINE 預約節氣頌缽', r.recommend_text_en || 'Book via LINE') + '</a>' +
+            (r.reviewer ? '<span class="sz-reviewer">' + bi('審閱：' + r.reviewer, 'Reviewed by ' + r.reviewer) + '</span>' : '') +
+          '</div>' +
+          '<p class="sz-note">' + bi('※ 精油請稀釋後使用；孕婦、嬰幼兒、癲癇或特殊體質者，使用前請先諮詢專業人員。穴道按摩與養生建議為日常保養，不能取代醫療。',
+            '※ Always dilute essential oils. If pregnant, for young children, with epilepsy or other conditions, consult a professional first. Acupressure and these tips are for everyday self-care and do not replace medical treatment.') + '</p>' +
+        '</div>' +
+      '</article>' +
+      '<div class="sz-chips" role="tablist" aria-label="24 節氣">' +
+        order.map(function (o) {
+          var row = rows[o.key], pub = row && row.is_published;
+          return '<button type="button" class="sz-chip' + (o.key === r.term_key ? ' on' : '') + (o.key === nowKey ? ' now' : '') + '" data-k="' + o.key + '"' +
+            (pub ? '' : ' disabled title="內容準備中"') + ' role="tab" aria-selected="' + (o.key === r.term_key) + '">' +
+            esc(row ? row.name : o.name) + '<small>' + md(o.date) + '</small></button>';
+        }).join('') +
+      '</div>';
+    wrap.querySelectorAll('.sz-chip:not([disabled])').forEach(function (b) {
+      b.addEventListener('click', function () { onPick(b.dataset.k); });
+    });
+    var on = wrap.querySelector('.sz-chip.on');
+    if (on) { var box = on.parentNode; box.scrollLeft = on.offsetLeft - box.clientWidth / 2 + on.offsetWidth / 2; }
+  }
+
+  async function load() {
+    var sec = document.getElementById('seasons'), wrap = document.getElementById('sz-wrap');
+    if (!sec || !wrap || !window.supabase) return;
+    var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    var res = await sb.from('solar_terms').select('*').eq('is_published', true);
+    start((!res.error && res.data) || [], new Date());
+  }
+  function start(data, now) {
+    var sec = document.getElementById('seasons'), wrap = document.getElementById('sz-wrap');
+    if (!data.length) return;  // 還沒有公開的節氣：整區與選單都不顯示
+    var rows = {};
+    data.forEach(function (r) { rows[r.term_key] = r; });
+    var today = new Date(now); today.setHours(0, 0, 0, 0);
+    var tl = timeline(today, rows);
+    var idx = 0;
+    tl.forEach(function (t, n) { if (t.date <= today) idx = n; });
+    var nowKey = tl[idx].key;
+    // 今年的 24 節氣，依國曆順序排成選單
+    var y = today.getFullYear();
+    var order = TERMS.map(function (t, i) { return { key: t[0], name: NAMES[i], date: termDate(y, i, rows) }; });
+    function show(key) {
+      // 找出這個節氣最近一次的開始日（今天以前；選到之後的節氣就用今年的日期）
+      var n = -1;
+      for (var j = idx; j >= 0; j--) if (tl[j].key === key) { n = j; break; }
+      if (n < 0) for (var k = idx; k < tl.length; k++) if (tl[k].key === key) { n = k; break; }
+      render(wrap, rows[key], tl[n].date, tl[n + 1].date, key === nowKey, rows, order, nowKey, show);
+    }
+    // 目前節氣還沒公開時，往前找最近一個已公開的節氣
+    var pick = null;
+    for (var j = idx; j >= 0 && !pick; j--) if (rows[tl[j].key]) pick = tl[j].key;
+    if (!pick) pick = data.sort(function (a, b) { return a.sort_order - b.sort_order; })[0].term_key;
+    show(pick);
+    sec.hidden = false;
+    document.querySelectorAll('a[href="#seasons"]').forEach(function (a) { var li = a.closest('li'); (li || a).hidden = false; if (li) a.hidden = false; });
+  }
+  window.bjxSeasonPreview = start;  // 預覽／檢查用：bjxSeasonPreview(假資料, 日期)
+  window.bjxSeasonDates = function (year) { return TERMS.map(function (t, i) { var d = termDate(year, i, {}); return t[0] + ' ' + (d.getMonth() + 1) + '/' + d.getDate(); }); };  // 檢查用
+  document.addEventListener('DOMContentLoaded', function () { load().catch(function (e) { console.error('節氣療癒載入失敗：', e); }); });
 })();
 </script>
 <script id="bjx-travels-js">

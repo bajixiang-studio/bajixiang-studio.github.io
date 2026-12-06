@@ -123,6 +123,7 @@
   .fold-card:not(.open) .fold-body-inner > :not(.fold-head){display:none !important}
   .fold-card:not(.open) > img,.fold-card:not(.open) > video{width:56px !important;height:56px !important;object-fit:cover}
   .fold-card:not(.open){align-items:center}
+  .fold-card:not(.open) > div:first-child:not(.photo-card-body){width:56px !important;height:56px !important;font-size:0 !important}
 /* 相片上傳不需要說明文字：隱藏各區的「說明文字（選填）」欄位 */
 .field:has(> [id^="newGalleryCaption-"]){display:none}
 </style>
@@ -166,6 +167,7 @@
       <div class="tab" data-tab="healthbiz">健康輕創業</div>
       <div class="tab" data-tab="teachers">師資管理</div>
       <div class="tab" data-tab="stories">療癒分享</div>
+      <div class="tab" data-tab="solar">節氣療癒</div>
       <div class="tab" data-tab="shop">商城</div>
     </div>
 
@@ -618,6 +620,15 @@
     </div>
 
     <!-- 商城 -->
+    <!-- 節氣療癒（24 節氣） -->
+    <div class="panel" id="panel-solar">
+      <div class="sub" style="margin-bottom:12px">
+        網站首頁「節氣療癒」區塊會依照今天的日期，<b>自動顯示目前的節氣</b>。每個節氣填好內容、勾選「顯示在網站上」並儲存後才會公開；沒公開的節氣，網站會顯示最近一個已公開的節氣。<br>
+        <span style="opacity:.8">請勿寫療效（例如「治失眠」）；精油請註明稀釋用法。網站會自動附上安全提醒。</span>
+      </div>
+      <div id="solarList">登入後載入…</div>
+    </div>
+
     <div class="panel" id="panel-shop">
       <div class="shop-nav" id="shopNav">
         <button data-sec="orders" class="active">訂單</button>
@@ -835,6 +846,93 @@
     loadTeachersAdmin();
     loadTravelsAdmin();
     loadStoriesAdmin();
+    loadSolarTermsAdmin();
+  }
+
+  // ---- 節氣療癒：24 節氣，每個節氣一張可開合的編輯卡 ----
+  var SOLAR_FIELDS = [
+    ['quote', '節氣小語（一句話）', 'input', '例：天地閉藏，適合把能量收回來，好好休養。'],
+    ['wellness', '養生重點（一行一項）', 'textarea', '作息、飲食方向；請勿寫療效'],
+    ['aroma', '香氛建議（一行一項）', 'textarea', '精油名稱＋用法，例：甜橙 3 滴＋乳香 2 滴擴香'],
+    ['acupoints', '穴道按摩（一行一項）', 'textarea', '穴位名稱：位置、按法'],
+    ['frequency', '頌缽頻率', 'input', '例：396 Hz（寶傘）：安定、守護'],
+    ['recommend_text', '本期推薦按鈕文字（選填）', 'input', '例：LINE 預約冬季頌缽靜心']
+  ];
+  async function loadSolarTermsAdmin(){
+    var list = document.getElementById('solarList');
+    if (!list) return;
+    list.innerHTML = '載入中...';
+    var r = await sb.from('solar_terms').select('*').order('sort_order');
+    if (r.error) {
+      list.innerHTML = '<div class="empty">尚未建立節氣資料表：請先到 Supabase 的 SQL Editor 執行 supabase_schema_solar_terms.sql。<br><span style="opacity:.7">（' + escapeHtml(r.error.message) + '）</span></div>';
+      return;
+    }
+    list.innerHTML = '';
+    (r.data || []).forEach(function(row){ list.appendChild(renderSolarCard(row)); });
+  }
+  function renderSolarCard(row){
+    var card = document.createElement('div');
+    card.className = 'photo-card';
+    var v = function(k){ return escapeHtml(row[k] || ''); };
+    var fieldHtml = function(f, en){
+      var key = en ? f[0] + '_en' : f[0];
+      var label = en ? f[1].replace(/（.*?）/, '') + '（英文，選填）' : f[1];
+      var ph = en ? '留空則英文版也顯示中文' : f[3];
+      return '<div class="field" style="margin-top:8px"><label>' + label + '</label>' +
+        (f[2] === 'textarea'
+          ? '<textarea rows="3" data-k="' + key + '" placeholder="' + escapeHtml(ph) + '">' + v(key) + '</textarea>'
+          : '<input type="text" data-k="' + key + '" placeholder="' + escapeHtml(ph) + '" value="' + v(key) + '">') + '</div>';
+    };
+    card.innerHTML =
+      (row.image_url ? '<img src="' + escapeHtml(row.image_url) + '">' : '<div style="width:120px;height:80px;flex-shrink:0;border:1px dashed var(--gold-d);display:flex;align-items:center;justify-content:center;color:var(--gold-p);opacity:.6;font-size:12px">尚未設定圖片</div>') +
+      '<div class="photo-card-body">' +
+        SOLAR_FIELDS.map(function(f){ return fieldHtml(f, false); }).join('') +
+        '<div class="field" style="margin-top:8px"><label>本期推薦連結（選填；留空＝官方 LINE）</label><input type="text" data-k="recommend_url" placeholder="https://lin.ee/... 或課程連結" value="' + v('recommend_url') + '"></div>' +
+        '<div class="field" style="margin-top:8px"><label>審閱老師（選填，會顯示在網站）</label><input type="text" data-k="reviewer" placeholder="例：○○老師（芳療師）" value="' + v('reviewer') + '"></div>' +
+        '<div class="field" style="margin-top:8px"><label>今年實際日期（選填）</label><input type="date" data-k="date_override" value="' + v('date_override') + '"><div style="font-size:12px;opacity:.65;margin-top:4px">網站會自動計算節氣日期；只有和日曆不同時才需要填。</div></div>' +
+        '<div class="field" style="margin-top:8px"><label>節氣主圖（選填）</label><input type="file" accept="image/*" class="solar-img"></div>' +
+        '<details style="margin-top:10px"><summary style="cursor:pointer;color:var(--gold-l)">英文內容（選填）</summary>' +
+          '<div class="field" style="margin-top:8px"><label>英文名稱</label><input type="text" data-k="name_en" value="' + v('name_en') + '"></div>' +
+          SOLAR_FIELDS.map(function(f){ return fieldHtml(f, true); }).join('') +
+        '</details>' +
+        '<label style="display:flex;gap:8px;align-items:center;font-size:14px;margin-top:10px"><input type="checkbox" class="solar-pub"' + (row.is_published ? ' checked' : '') + ' style="width:auto"> 顯示在網站上</label>' +
+        '<div class="photo-card-actions">' +
+          '<button class="btn-small save">儲存</button>' +
+          (row.image_url ? '<button class="btn-small rm-img">移除圖片</button>' : '') +
+          '<span class="msg"></span>' +
+        '</div>' +
+      '</div>';
+    var msg = card.querySelector('.msg');
+    card.querySelector('.save').addEventListener('click', async function(){
+      var btn = this; btn.disabled = true;
+      msg.textContent = '儲存中...'; msg.className = 'msg';
+      try {
+        var up = { is_published: card.querySelector('.solar-pub').checked, updated_at: new Date().toISOString() };
+        card.querySelectorAll('[data-k]').forEach(function(el){ up[el.dataset.k] = el.value.trim() || null; });
+        var file = card.querySelector('.solar-img').files[0];
+        if (file) up.image_url = await uploadImageFile(file, 'solar-terms');
+        var res = await sb.from('solar_terms').update(up).eq('term_key', row.term_key);
+        if (res.error) throw res.error;
+        msg.textContent = '已儲存'; msg.className = 'msg ok';
+        openCards['solar:' + row.term_key] = true;
+        setTimeout(loadSolarTermsAdmin, 600);
+      } catch(e) {
+        msg.textContent = '失敗：' + (e.message || e); msg.className = 'msg err';
+      }
+      btn.disabled = false;
+    });
+    var rm = card.querySelector('.rm-img');
+    if (rm) rm.addEventListener('click', async function(){
+      if (!confirm('確定要移除這個節氣的圖片嗎？')) return;
+      var res = await sb.from('solar_terms').update({ image_url: null }).eq('term_key', row.term_key);
+      if (res.error) { alert('移除失敗：' + res.error.message); return; }
+      loadSolarTermsAdmin();
+    });
+    var filled = !!(row.quote || row.wellness || row.aroma || row.acupoints);
+    makeFoldCard(card, card.querySelector('.photo-card-body'), 'solar:' + row.term_key,
+      String(row.sort_order).padStart(2, '0') + '　' + row.name +
+      (row.is_published ? '　✅ 已公開' : filled ? '　📝 已填寫、未公開' : '　（尚未填寫）'));
+    return card;
   }
 
   // ---- Tabs ----
