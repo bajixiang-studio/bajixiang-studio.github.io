@@ -3844,7 +3844,7 @@ body .st-text{font-size:15.5px !important;line-height:1.95;color:var(--text-c);w
 .lc-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .lc-ic{width:26px;height:26px;fill:#fff;flex-shrink:0}
 @keyframes lcPulse{0%,100%{box-shadow:0 6px 20px rgba(6,199,85,.45),0 0 0 0 rgba(6,199,85,.35)}50%{box-shadow:0 6px 20px rgba(6,199,85,.45),0 0 0 8px rgba(6,199,85,0)}}
-.lc-tip{position:relative;max-width:230px;padding:12px 30px 12px 14px;border-radius:14px 14px 4px 14px;background:#FAF6EE;color:#0B1F3A;font:500 14px/1.6 'Noto Sans TC','Microsoft JhengHei',sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);animation:lcIn .35s ease both}
+.lc-tip{position:absolute;right:calc(100% + 10px);bottom:0;width:max-content;max-width:230px;padding:12px 30px 12px 14px;border-radius:14px 14px 4px 14px;background:#FAF6EE;color:#0B1F3A;font:500 14px/1.6 'Noto Sans TC','Microsoft JhengHei',sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);animation:lcIn .35s ease both}
 .lc-tip[hidden]{display:none}
 .lc-tip-x{position:absolute;top:4px;right:4px;width:24px;height:24px;border:0;background:none;color:#0B1F3A;opacity:.55;cursor:pointer;font-size:13px;line-height:1}
 .lc-tip-x:hover{opacity:1}
@@ -3853,7 +3853,7 @@ body .st-text{font-size:15.5px !important;line-height:1.95;color:var(--text-c);w
   .line-chat{right:max(14px,calc(14px + env(safe-area-inset-right)));bottom:max(62px,calc(62px + env(safe-area-inset-bottom)))}
   .lc-btn{height:44px;padding:0 16px 0 11px;font-size:15px}
   .lc-ic{width:23px;height:23px}
-  .lc-tip{max-width:200px;font-size:13px}
+  .lc-tip{max-width:200px;font-size:13px;bottom:calc(100% + 10px);right:72px}
 }
 @media (prefers-reduced-motion:reduce){.lc-btn,.lc-tip{animation:none}}
 @media print{.line-chat{display:none}}
@@ -8327,5 +8327,23 @@ document.addEventListener('keydown', function(e) {
   });
 })();
 </script>
+<!--Start of Tawk.to Script（網站即時對話；圓鈕放在「LINE 聊聊」上方，不重疊）-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+Tawk_API.customStyle={visibility:{
+  desktop:{position:'br',xOffset:20,yOffset:126},
+  mobile:{position:'br',xOffset:12,yOffset:116},
+  bubble:{rotate:'0deg',xOffset:-20,yOffset:0}
+}};
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6b168e3e6f03d13cb4f41b0d/1k981n9i5';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
 </body>
 </html>
