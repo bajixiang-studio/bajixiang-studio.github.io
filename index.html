@@ -3837,6 +3837,26 @@ body .st-text{font-size:15.5px !important;line-height:1.95;color:var(--text-c);w
 .st-more{align-self:flex-start;background:none;border:0;padding:0;color:var(--gold-l);font-size:14px;letter-spacing:1px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .st-more[hidden]{display:none}
 .st-meta{font-size:13.5px;color:var(--gold);letter-spacing:1px;margin-top:4px}
+/* ---- LINE 聊聊（右下角一對一諮詢按鈕） ---- */
+.line-chat{position:fixed;right:max(20px,calc(20px + env(safe-area-inset-right)));bottom:max(66px,calc(66px + env(safe-area-inset-bottom)));z-index:901;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.lc-btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px 0 14px;border-radius:999px;background:#06C755;color:#fff !important;text-decoration:none;font:700 16px/1 'Noto Sans TC','Microsoft JhengHei',sans-serif;letter-spacing:1px;box-shadow:0 6px 20px rgba(6,199,85,.45);transition:transform .2s,box-shadow .2s;animation:lcPulse 3.6s ease-in-out 3s infinite}
+.lc-btn:hover,.lc-btn:focus-visible{transform:translateY(-2px);box-shadow:0 10px 26px rgba(6,199,85,.55)}
+.lc-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.lc-ic{width:26px;height:26px;fill:#fff;flex-shrink:0}
+@keyframes lcPulse{0%,100%{box-shadow:0 6px 20px rgba(6,199,85,.45),0 0 0 0 rgba(6,199,85,.35)}50%{box-shadow:0 6px 20px rgba(6,199,85,.45),0 0 0 8px rgba(6,199,85,0)}}
+.lc-tip{position:relative;max-width:230px;padding:12px 30px 12px 14px;border-radius:14px 14px 4px 14px;background:#FAF6EE;color:#0B1F3A;font:500 14px/1.6 'Noto Sans TC','Microsoft JhengHei',sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);animation:lcIn .35s ease both}
+.lc-tip[hidden]{display:none}
+.lc-tip-x{position:absolute;top:4px;right:4px;width:24px;height:24px;border:0;background:none;color:#0B1F3A;opacity:.55;cursor:pointer;font-size:13px;line-height:1}
+.lc-tip-x:hover{opacity:1}
+@keyframes lcIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (max-width:640px){
+  .line-chat{right:max(14px,calc(14px + env(safe-area-inset-right)));bottom:max(62px,calc(62px + env(safe-area-inset-bottom)))}
+  .lc-btn{height:44px;padding:0 16px 0 11px;font-size:15px}
+  .lc-ic{width:23px;height:23px}
+  .lc-tip{max-width:200px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.lc-btn,.lc-tip{animation:none}}
+@media print{.line-chat{display:none}}
 /* ---- 節氣療癒（#seasons） ---- */
 #seasons{background:var(--sec-b,#0F2846)}
 #seasons[hidden]{display:none !important}
@@ -4926,7 +4946,30 @@ if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
   </div>
 </footer>
 
-<a href="https://lin.ee/Q8XKTw6" class="float-line">💬</a>
+<!-- LINE 聊聊：右下角的一對一諮詢按鈕（連到官方 LINE），進站幾秒後出現一次提示 -->
+<div class="line-chat" id="lineChat">
+  <div class="lc-tip" role="status" hidden>
+    <button type="button" class="lc-tip-x" aria-label="關閉提示">✕</button>
+    <span class="i18n-zh">有問題嗎？<br>直接用 LINE 問我們<br>一對一回覆你 🙏</span><span class="i18n-en">Questions?<br>Chat with us 1-on-1 on LINE 🙏</span>
+  </div>
+  <a class="lc-btn" href="https://lin.ee/Q8XKTw6" target="_blank" rel="noopener" aria-label="用 LINE 和八吉祥一對一聊聊">
+    <svg class="lc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.6 4.9 4 6.4-.2.9-.7 2.5-.8 2.9-.1.5.2.5.4.4.2-.1 2.8-1.8 3.9-2.6.8.1 1.6.2 2.5.2 5.5 0 10-3.6 10-8S17.5 3 12 3z"/><circle cx="8" cy="11" r="1.2" fill="#06C755"/><circle cx="12" cy="11" r="1.2" fill="#06C755"/><circle cx="16" cy="11" r="1.2" fill="#06C755"/></svg>
+    <span class="lc-t"><span class="i18n-zh">LINE 聊聊</span><span class="i18n-en">Chat on LINE</span></span>
+  </a>
+</div>
+<script>
+(function () {
+  var box = document.getElementById('lineChat'); if (!box) return;
+  var tip = box.querySelector('.lc-tip');
+  var seen = false;
+  try { seen = sessionStorage.getItem('bjxLineTip') === '1'; } catch (e) {}
+  function hide() { tip.hidden = true; try { sessionStorage.setItem('bjxLineTip', '1'); } catch (e) {} }
+  box.querySelector('.lc-tip-x').addEventListener('click', hide);
+  box.querySelector('.lc-btn').addEventListener('click', hide);
+  // 同一次瀏覽只提示一次：進站 6 秒後出現，12 秒後自動收起
+  if (!seen) setTimeout(function () { tip.hidden = false; setTimeout(hide, 12000); }, 6000);
+})();
+</script>
 <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <script>
